@@ -123,10 +123,8 @@ end
 # tangency set: the scalar working set W plus one row per symmetric basis
 # of the zero eigenspace of every block with a nonzero conic multiplier
 # (the paper's Definition 3.24, formula (4.4)).
-function _null_direction(∇f, A, C, sd::Vector, options, warm)
+function _null_direction(∇f, A, C, sd::Vector, options, warm; bs=nothing)
     p = collect(float.(∇f))
-    A = Matrix{Float64}(A)
-    C = Matrix{Float64}(C)
     _, λ, μ, Λ, W = _conic_projection(p, A, C, sd, options, warm)
     M = _stack(A, C[W, :])
     M = _stack(M, _sd_tangency_rows(sd, Λ, options.multiplier_tol))
